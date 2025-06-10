@@ -1,13 +1,16 @@
 class PostsController < ApplicationController
   before_action :set_post, only: %i[ show edit update destroy ]
+  before_action :authorized
+  before_action :authorize_edit, only: %i[edit update]
 
   # GET /posts or /posts.json
   def index
-    @posts = Post.all
+    @posts = Post.all.order(created_at: :desc)
   end
 
   # GET /posts/1 or /posts/1.json
   def show
+    @comments = @post.comments.order(created_at: :desc)
   end
 
   # GET /posts/new
@@ -22,6 +25,7 @@ class PostsController < ApplicationController
   # POST /posts or /posts.json
   def create
     @post = Post.new(post_params)
+    @post.user = Current.user
 
     respond_to do |format|
       if @post.save
@@ -61,6 +65,12 @@ class PostsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_post
       @post = Post.find(params.expect(:id))
+    end
+
+    def authorize_edit
+      if Current.user != @post.user
+        redirect_to posts_path, notice: "Cannot edit except your posts"
+      end
     end
 
     # Only allow a list of trusted parameters through.

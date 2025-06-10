@@ -18,7 +18,8 @@ gem "bcrypt", "~> 3.1.7"
 gem "sidekiq"
 
 # ✅ Optional: Image processing for uploads (uncomment if needed)
-# gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 1.2"
+gem "simple_form"
 
 gem "solid_cache"
 gem "solid_queue"
