@@ -8,7 +8,8 @@ class User < ApplicationRecord
   has_secure_password
   validates :name, presence: true
   validates :email, presence: true, uniqueness: true, format: { with: /\A[^@\s]+@[^@\s]+\z/, message: "must a valid email" }
-  normalizes :email, with: -> email { email.downcase.strip }
+  normalizes :email, with: ->(email) { email.downcase.strip }
   has_many :posts, dependent: :destroy
   has_many :comments, dependent: :destroy
+  has_one_attached :avatar
 end

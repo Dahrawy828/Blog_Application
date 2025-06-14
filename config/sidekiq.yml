@@ -1,0 +1,5 @@
+:schedule:
+  PostDeleteScheduler:
+    cron: "* * * * *"
+    class: "PostDeleteScheduler"
+    queue: "default"

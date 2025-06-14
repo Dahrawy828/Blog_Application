@@ -3,6 +3,10 @@ class CommentsController < ApplicationController
   before_action :set_comment, only: %i[edit update]
   before_action :authorize_edit, only: %i[edit update]
 
+  def new
+    @comment = Comment.new
+  end
+
   def create
     @comment = @post.comments.create(comment_params)
     @comment.user = Current.user
@@ -38,11 +42,19 @@ class CommentsController < ApplicationController
 
   private
   def set_post
-    @post = Post.find(params[:post_id])
+    begin
+      @post = Post.find(params[:post_id])
+    rescue ActiveRecord::RecordNotFound => e
+      redirect_to posts_path
+    end
   end
 
   def set_comment
-      @comment = Comment.find(params.expect(:id))
+      begin
+        @comment = Comment.find(params.expect(:id))
+      rescue ActiveRecord::RecordNotFound => e
+        redirect_to posts_path
+      end
     end
 
   def comment_params

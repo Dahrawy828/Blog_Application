@@ -11,21 +11,21 @@ class ApplicationController < ActionController::Base
   end
 
   def encode_token(payload)
-        JWT.encode(payload, 'helloWorld828') 
+        JWT.encode(payload, "helloWorld828")
   end
 
   def decoded_token
       begin
           @token = session[:token]
-          JWT.decode(@token, 'helloWorld828', true, algorithm: 'HS256')
+          JWT.decode(@token, "helloWorld828", true, algorithm: "HS256")
       rescue JWT::DecodeError
           nil
       end
   end
 
-  def current_user 
+  def current_user
       if decoded_token
-          user_id = decoded_token[0]['user_id']
+          user_id = decoded_token[0]["user_id"]
           @user = User.find_by(id: user_id)
       end
   end
@@ -35,5 +35,4 @@ class ApplicationController < ActionController::Base
       redirect_to sign_in_path, notice: "Please log in"
       end
   end
-
 end

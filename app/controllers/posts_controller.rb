@@ -64,7 +64,11 @@ class PostsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_post
-      @post = Post.find(params.expect(:id))
+      begin
+        @post = Post.find(params.expect(:id))
+      rescue ActiveRecord::RecordNotFound => e
+        redirect_to posts_path
+      end
     end
 
     def authorize_edit

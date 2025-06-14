@@ -27,6 +27,10 @@
     <%= form.label :password_confirmation %><br />
     <%= form.password_field :password_confirmation, autocomplete: "new-password", placeholder: "password" %>
 </div>
+<div class="mb-3">
+    <%= form.label :avatar %><br />
+    <%= form.file_field :avatar %>
+</div>
 <div class="actions">
     <%= form.submit "Sign Up", class: "btn btn-primary" %>
 </div>

@@ -1,8 +1,8 @@
 class RegistrationsController < ApplicationController
-  before_action :user_params, only: [:create]
-  before_action :edit_user_params, only: [:update]
-  before_action :update_params, only: [:update]
-  skip_before_action :authorized, except: %i[edit update]
+  before_action :user_params, only: [ :create ]
+  before_action :edit_user_params, only: [ :update ]
+  before_action :update_params, only: [ :update ]
+  skip_before_action :authorized, except: %i[ edit update ]
 
   def new
     @user = User.new
@@ -24,7 +24,7 @@ class RegistrationsController < ApplicationController
 
   def edit
   end
-  
+
   def update
     if edit_user_params[:current_password]!=""
       if Current.user.present? && Current.user.authenticate(edit_user_params[:current_password])
@@ -57,14 +57,14 @@ class RegistrationsController < ApplicationController
 
   private
   def user_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation)
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :avatar)
   end
 
   def edit_user_params
-    params.require(:user).permit(:name, :password, :password_confirmation, :current_password)
+    params.require(:user).permit(:name, :password, :password_confirmation, :current_password, :avatar)
   end
 
   def update_params
-    params.require(:user).permit(:name, :password, :password_confirmation)
+    params.require(:user).permit(:name, :password, :password_confirmation, :avatar)
   end
 end

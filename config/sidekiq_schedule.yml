@@ -1,0 +1,4 @@
+delete_expired_posts_worker:
+  cron: "0 * * * *"
+  class: "PostDeleteScheduler"
+  queue: default

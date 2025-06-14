@@ -17,6 +17,9 @@ Rails.application.routes.draw do
 
   get "user_profile/:id", to: "users#profile", as: "userProfile"
 
+  require "sidekiq/web"
+  mount Sidekiq::Web => "/sidekiq"
+
   get "about", to: "about#index"
 
   root "main#home"

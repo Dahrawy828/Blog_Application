@@ -38,5 +38,18 @@ services:
       DATABASE_URL: postgres://postgres:password@db:5432
       REDIS_URL: redis://redis:6379/0
 
+  sidekiq:
+    build: .
+    command: bundle exec sidekiq
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+      - redis
+    environment:
+      DATABASE_URL: postgres://postgres:password@db:5432
+      REDIS_URL: redis://redis:6379/0
+
+
 volumes:
   postgres_data:
