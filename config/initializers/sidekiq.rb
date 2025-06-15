@@ -1,5 +1,5 @@
-require 'sidekiq'
-require 'sidekiq-scheduler'
+require "sidekiq"
+require "sidekiq-scheduler"
 
 Sidekiq.configure_server do |config|
   schedule_file = "config/sidekiq_schedule.yml"

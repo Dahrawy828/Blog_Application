@@ -18,7 +18,7 @@ gem "bcrypt", "~> 3.1.7"
 gem "redis"
 gem "sidekiq"
 gem "sidekiq-scheduler"
-gem "sidekiq-cron", require: 'sidekiq/cron/job'
+gem "sidekiq-cron", require: "sidekiq/cron/job"
 
 # ✅ Optional: Image processing for uploads (uncomment if needed)
 gem "image_processing", "~> 1.2"
