@@ -24,8 +24,9 @@ class PostsController < ApplicationController
 
   # POST /posts or /posts.json
   def create
-    @post = Post.new(post_params)
+    @post = Post.new(post_params.except(:tag_names))
     @post.user = Current.user
+    @post.tags = extract_tags(params[:post][:tag_names])
 
     respond_to do |format|
       if @post.save
@@ -41,7 +42,8 @@ class PostsController < ApplicationController
   # PATCH/PUT /posts/1 or /posts/1.json
   def update
     respond_to do |format|
-      if @post.update(post_params)
+      @post.tags = extract_tags(params[:post][:tag_names])
+      if @post.update(post_params.except(:tag_names))
         format.html { redirect_to @post, notice: "Post was successfully updated." }
         format.json { render :show, status: :ok, location: @post }
       else
@@ -62,7 +64,7 @@ class PostsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
+
     def set_post
       begin
         @post = Post.find(params.expect(:id))
@@ -77,8 +79,19 @@ class PostsController < ApplicationController
       end
     end
 
-    # Only allow a list of trusted parameters through.
     def post_params
-      params.expect(post: [ :title, :body ])
+      params.require(:post).permit(:title, :body, tag_names: [])
+    end
+
+    def find_or_create_tags(names)
+      names.reject(&:blank?).map { |name| Tag.find_or_create_by(name: name.strip.downcase) }
+    end
+
+    def extract_tags(ar)
+      return [] if ar.blank?
+
+      ar.split(",").map(&:strip).uniq.map do |tag|
+        Tag.find_or_create_by(name: tag.downcase)
+      end
     end
 end

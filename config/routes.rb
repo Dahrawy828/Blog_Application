@@ -20,7 +20,5 @@ Rails.application.routes.draw do
   require "sidekiq/web"
   mount Sidekiq::Web => "/sidekiq"
 
-  get "about", to: "about#index"
-
-  root "main#home"
+  root "posts#index"
 end

@@ -1,25 +1,22 @@
-<h1>Sign in</h1>
+<div class="container">
+    <h1>Sign in</h1>
 
-<%= form_with url: sign_in_path, data: { turbo: false } do |form| %>
-<div class="mb-3">
-    <%= form.label :email %><br />
-    <%= form.email_field :email, autofocus: true, autocomplete: "email", placeholder: "example@example.com" %>
-</div>
-<div class="mb-3">
-    <%= form.label :password %>
-    <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= form.password_field :password, autocomplete: "new-password", placeholder: "password" %>
-    <%
-=begin%>
-    <%= link_to "Forgot your passsword?", password_reset_path %>
-    <%
-=end%>
-</div>
+    <%= form_with url: sign_in_path, data: { turbo: false } do |form| %>
+    <div class="mb-3">
+        <%= form.label :email %><br />
+        <%= form.email_field :email, autofocus: true, autocomplete: "email", placeholder: "example@example.com" %>
+    </div>
+    <div class="mb-3">
+        <%= form.label :password %>
+        <% if @minimum_password_length %>
+        <em>(<%= @minimum_password_length %> characters minimum)</em>
+        <% end %><br />
+        <%= form.password_field :password, autocomplete: "new-password", placeholder: "password" %>
+    </div>
 
-<div class="mb-3">
-    <%= form.submit "Sign In", class: "btn btn-primary" %>
+    <div class="mb-3">
+        <%= form.submit "Sign In", class: "btn btn-primary" %>
+    </div>
+    <%= link_to "Sign Up", sign_up_path %>
+    <% end %>
 </div>
-<%= link_to "Sign Up", sign_up_path %>
-<% end %>
